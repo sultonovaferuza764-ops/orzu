@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f2ff">
+    <title>Orzu — shaxsiy profilingiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="auth-card" id="authView" aria-labelledby="authTitle">
+            <a class="brand" href="#" aria-label="Orzu bosh sahifasi">
+                <span class="brand-mark" aria-hidden="true">o</span>
+                <span>orzu<span class="brand-dot">.</span></span>
+            </a>
+            <div class="auth-intro">
+                <p class="eyebrow">O'ZINGIZ UCHUN JOY</p>
+                <h1 id="authTitle">Yangi sahifangiz shu yerdan boshlanadi.</h1>
+                <p class="intro-copy">Hisob yarating va shaxsiy profilingizni o'zingizga moslang.</p>
+            </div>
+            <div class="auth-tabs" role="tablist" aria-label="Hisobga kirish turi">
+                <button class="auth-tab is-active" id="registerTab" type="button" role="tab" aria-selected="true">Ro'yxatdan o'tish</button>
+                <button class="auth-tab" id="loginTab" type="button" role="tab" aria-selected="false">Kirish</button>
+            </div>
+            <form id="authForm" novalidate>
+                <div class="field" id="nameField">
+                    <label for="name">Ismingiz</label>
+                    <input id="name" name="name" type="text" placeholder="Masalan, Madina" autocomplete="name" minlength="2">
+                </div>
+                <div class="field" id="phoneField">
+                    <label for="phone">Telefon raqam</label>
+                    <input id="phone" name="phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
+                </div>
+                <div class="field">
+                    <label for="email">Gmail manzilingiz</label>
+                    <input id="email" name="email" type="email" placeholder="siz@gmail.com" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="password">Parol</label>
+                    <input id="password" name="password" type="password" placeholder="Kamida 6 ta belgi" autocomplete="new-password" minlength="6" required>
+                    <span class="field-hint">Parolingiz kamida 6 ta belgidan iborat bo'lsin.</span>
+                </div>
+                <p class="form-message" id="formMessage" role="alert" aria-live="polite"></p>
+                <button class="primary-button" id="submitButton" type="submit">Profilimni yaratish <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="privacy-note">Hisob ma'lumotlaringiz faqat shu brauzerda saqlanadi.</p>
+        </section>
+
+        <section class="profile-view" id="profileView" hidden aria-labelledby="profileName">
+            <header class="profile-header">
+                <a class="brand" href="#" aria-label="Orzu bosh sahifasi">
+                    <span class="brand-mark" aria-hidden="true">o</span>
+                    <span>orzu<span class="brand-dot">.</span></span>
+                </a>
+                <button class="text-button" id="logoutButton" type="button">Chiqish <span aria-hidden="true">↗</span></button>
+            </header>
+            <article class="profile-card">
+                <div class="cover cover-lavender" id="profileCover"><span class="cover-caption">MENING KICHIK OLAMIM</span></div>
+                <div class="profile-content">
+                    <div class="profile-main">
+                        <div class="avatar-wrap">
+                            <img class="avatar" id="profileAvatar" alt="Profil rasmi">
+                            <label class="avatar-edit" for="avatarInput" title="Profil rasmini o'zgartirish" aria-label="Profil rasmini tanlash">+</label>
+                            <input class="visually-hidden" id="avatarInput" type="file" accept="image/*">
+                        </div>
+                        <div class="profile-identity">
+                            <p class="eyebrow">SHAXSIY PROFIL</p>
+                            <h1 id="profileName"></h1>
+                            <p class="profile-email" id="profileEmail"></p>
+                        </div>
+                    </div>
+                    <p class="form-message profile-message" id="profileMessage" role="alert" aria-live="polite"></p>
+                    <div class="profile-details">
+                        <div class="detail-item"><span class="detail-icon" aria-hidden="true">✦</span><div><span class="detail-label">Telefon raqam</span><strong id="profilePhone"></strong></div></div>
+                        <div class="detail-item"><span class="detail-icon" aria-hidden="true">♡</span><div><span class="detail-label">Holat</span><strong>Orzu olamida</strong></div></div>
+                    </div>
+                    <section class="appearance-section" aria-labelledby="appearanceTitle">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">KAYFIYATINGIZGA MOS</p><h2 id="appearanceTitle">Profil fonini tanlang</h2></div>
+                        </div>
+                        <div class="theme-options" role="group" aria-label="Profil foni">
+                            <button class="theme-option theme-lavender is-selected" type="button" data-theme="lavender" aria-label="Binafsha fon" aria-pressed="true"></button>
+                            <button class="theme-option theme-peach" type="button" data-theme="peach" aria-label="Shaftoli rang fon" aria-pressed="false"></button>
+                            <button class="theme-option theme-mint" type="button" data-theme="mint" aria-label="Yashil fon" aria-pressed="false"></button>
+                            <button class="theme-option theme-sky" type="button" data-theme="sky" aria-label="Moviy fon" aria-pressed="false"></button>
+                            <span class="theme-hint">Yoqtirgan rangingizni bosing</span>
+                        </div>
+                    </section>
+                </div>
+            </article>
+            <p class="footer-note">Bu yer — faqat sizga tegishli kichik olam.</p>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
